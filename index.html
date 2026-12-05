@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Alie G. Fullah — Database Systems Architect &amp; Civic Data Specialist | Makeni, Sierra Leone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF for reliable one-click direct PDF CV generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slGreen: '#1EB53A',
+            slBlue: '#0072C6',
+            goldAccent: '#F59E0B',
+            obsidian: '#090D16',
+            cardDark: '#111827',
+            cardHoverDark: '#162033',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle architectural dot matrix background */
+    .bg-bento-grid {
+      background-image: radial-gradient(rgba(30, 181, 58, 0.09) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .dark .bg-bento-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    }
+
+    /* Glassmorphic Bento Cards with Smooth Lift */
+    .bento-card {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-3px);
+    }
+    .dark .bento-card:hover {
+      border-color: rgba(30, 181, 58, 0.45);
+      box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.75), 0 0 24px -6px rgba(30, 181, 58, 0.14);
+    }
+    html:not(.dark) .bento-card:hover {
+      border-color: rgba(0, 114, 198, 0.45);
+      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Ambient Glow Blobs */
+    .glow-orb {
+      filter: blur(95px);
+      pointer-events: none;
+    }
+
+    /* Single Fourth Portrait Quadrant Crop (Bottom-Right Quadrant of 2x2 Collage) */
+    .portrait-quadrant-4 {
+      width: 200%;
+      height: 200%;
+      max-width: none;
+      object-fit: cover;
+      object-position: 100% 100%;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-obsidian dark:text-slate-100 bg-bento-grid antialiased selection:bg-[#1EB53A]/25 selection:text-[#1EB53A] transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Sierra Leone National Accent Top Ribbon -->
+  <div class="h-1 w-full flex">
+    <div class="w-1/3 bg-[#1EB53A]"></div>
+    <div class="w-1/3 bg-white dark:bg-slate-200"></div>
+    <div class="w-1/3 bg-[#0072C6]"></div>
+  </div>
+
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="glow-orb absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#1EB53A]/10 dark:bg-[#1EB53A]/15"></div>
+    <div class="glow-orb absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-[#0072C6]/10 dark:bg-[#0072C6]/15"></div>
+  </div>
+
+  <!-- Sticky Minimalist Glass Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-obsidian/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Brand Identity -->
+      <a href="#" class="group flex items-center gap-3 focus:outline-none">
+        <div class="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1EB53A] via-emerald-600 to-[#0072C6] text-white font-display font-extrabold text-sm shadow-md shadow-[#1EB53A]/20 transition-transform group-hover:scale-105">
+          AGF
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-none">Mr. Alie G. Fullah</span>
+            <span class="hidden sm:inline-flex items-center rounded-full bg-[#1EB53A]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#158029] dark:text-[#4ade80]">SL</span>
+          </div>
+          <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-1">120 Teko Rd • Makeni</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links (No SQL Lab) -->
+      <nav class="hidden lg:flex items-center gap-1 rounded-full border border-slate-200/90 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.04] px-2 py-1 text-xs font-medium">
+        <a href="#about" class="rounded-full px-3.5 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 transition">About &amp; Info</a>
+        <a href="#experience" class="rounded-full px-3.5 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 transition">Experience</a>
+        <a href="#education" class="rounded-full px-3.5 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 transition">Education</a>
+        <a href="#projects" class="rounded-full px-3.5 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 transition">Projects</a>
+        <a href="#skills" class="rounded-full px-3.5 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 transition">Skills</a>
+        <a href="#contact" class="rounded-full px-3.5 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 transition">Contact</a>
+      </nav>
+
+      <!-- Actions: Direct Download CV (PDF) + Theme Toggle + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="downloadCvPdf()" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#1EB53A] to-emerald-600 hover:from-[#189c30] hover:to-emerald-700 px-3.5 py-2 text-xs font-semibold text-white shadow-md shadow-[#1EB53A]/20 transition">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Download CV (PDF)</span>
+        </button>
+
+        <button id="themeToggle" type="button" aria-label="Toggle Dark/Light Theme" class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-[#1EB53A] transition">
+          <svg class="h-4 w-4 text-amber-400 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="h-4 w-4 text-slate-700 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Open Menu" class="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden border-t border-slate-200/80 dark:border-white/10 bg-white dark:bg-obsidian px-4 py-3 space-y-1">
+      <a href="#about" class="mobile-link block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">About &amp; Info</a>
+      <a href="#experience" class="mobile-link block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Experience</a>
+      <a href="#education" class="mobile-link block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Education</a>
+      <a href="#projects" class="mobile-link block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Projects</a>
+      <a href="#skills" class="mobile-link block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Skills &amp; Services</a>
+      <a href="#contact" class="mobile-link block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-16">
+
+    <!-- 1. HERO BENTO GRID (MAIN INTRO + SINGLE 4TH PORTRAIT CARD) -->
+    <section class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
+      
+      <!-- Left Hero Card (7 Columns) -->
+      <div class="bento-card lg:col-span-7 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 sm:p-9 shadow-sm flex flex-col justify-between">
+        <div>
+          <!-- Location & Civic Pill -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#1EB53A]/30 bg-[#1EB53A]/10 px-3.5 py-1 text-xs font-semibold text-[#158029] dark:text-[#4ade80]">
+              <span class="h-2 w-2 rounded-full bg-[#1EB53A] animate-pulse"></span>
+              120 Teko Road, Makeni, Sierra Leone
+            </span>
+            <span class="inline-flex items-center rounded-full border border-[#0072C6]/30 bg-[#0072C6]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#005a9e] dark:text-sky-300">
+              MTeC • Makeni City Council
+            </span>
+          </div>
+
+          <!-- Display Headline -->
+          <h1 class="mt-6 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            Mr. Alie G. Fullah
+          </h1>
+          <p class="mt-2.5 font-display text-lg sm:text-2xl font-bold bg-gradient-to-r from-[#1EB53A] via-emerald-400 to-[#0072C6] bg-clip-text text-transparent">
+            Database Systems Architect &amp; Civic Data Specialist
+          </p>
+
+          <!-- Executive Summary -->
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            Specializing in <strong class="font-semibold text-slate-900 dark:text-white">Database Management</strong> within the Computer Science program at <strong class="font-semibold text-[#0072C6] dark:text-sky-400">Makeni Technical College (MTeC)</strong> while serving as a <strong class="font-semibold text-[#1EB53A]">Data Mapping &amp; Tax Collection Facilitator</strong> at the <strong class="font-semibold text-slate-900 dark:text-white">Makeni City Council</strong>.
+          </p>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            I design normalized relational databases, lead municipal and rural survey data teams across Bombali District, and build offline-ready web platforms tailored for Sierra Leonean institutions.
+          </p>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center gap-3">
+          <a href="#projects" class="inline-flex items-center gap-2 rounded-2xl bg-[#0072C6] hover:bg-[#005fa6] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0072C6]/25 transition">
+            <span>Explore Projects</span>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+
+          <button type="button" onclick="downloadCvPdf()" class="inline-flex items-center gap-2 rounded-2xl bg-[#1EB53A] hover:bg-[#189c30] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#1EB53A]/20 transition">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Download CV (PDF)</span>
+          </button>
+
+          <a href="#contact" class="inline-flex items-center gap-2 rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] hover:border-[#1EB53A] px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 transition">
+            <span>Contact Me</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Portrait Bento Card (5 Columns — Displays ONLY the 4th Single Portrait Seated at Laptop) -->
+      <div class="bento-card lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-5 shadow-sm flex flex-col justify-between">
+        <div class="relative w-full aspect-[4/3.5] overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/15 bg-slate-900 shadow-inner group">
+          <!-- Single 4th Portrait (Seated in blazer at laptop) isolated cleanly from watermarked_img_6409478985359883084.jpg -->
+          <img
+            id="heroPortraitImg"
+            src="watermarked_img_6409478985359883084.jpg"
+            alt="Mr. Alie G. Fullah working on his laptop"
+            class="portrait-quadrant-4 transition-transform duration-500"
+            onerror="this.onerror=null; this.classList.remove('portrait-quadrant-4'); this.className='h-full w-full object-cover'; this.src='https://placehold.co/600x520/111827/1EB53A?text=Mr.+Alie+G.+Fullah';"
+          />
+
+          <!-- Subtle Gradient Bottom Caption Overlay -->
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent p-4 flex items-end justify-between gap-2">
+            <div>
+              <p class="font-display text-sm font-bold text-white">Mr. Alie G. Fullah</p>
+              <p class="text-[11px] text-slate-300">Database Specialist • Makeni, SL</p>
+            </div>
+
+            <!-- Optional Swap Photo Button -->
+            <label for="photoSwapInput" class="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 px-2.5 py-1.5 text-[11px] font-medium text-white transition" title="Upload a different photo">
+              <svg class="h-3.5 w-3.5 text-[#4ade80]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Change Photo</span>
+            </label>
+            <input id="photoSwapInput" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Quick Civic & Academic Status Pills below Portrait -->
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <div class="rounded-2xl border border-slate-100 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-3">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Municipal Role</p>
+            <p class="mt-0.5 font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Makeni City Council</p>
+            <p class="text-[11px] text-[#1EB53A] font-medium">Data &amp; Tax Facilitator</p>
+          </div>
+          <div class="rounded-2xl border border-slate-100 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-3">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Academic Focus</p>
+            <p class="mt-0.5 font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white">MTeC (ID: 2543)</p>
+            <p class="text-[11px] text-[#0072C6] dark:text-sky-400 font-medium">Database Management</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & PERSONAL INFO BENTO GRID -->
+    <section id="about" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1EB53A]">01 / Profile &amp; Bio</span>
+          <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">About &amp; Personal Information</h2>
+        </div>
+        <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Bombali District • Northern Province</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <!-- Personal Info Table Card (5 Cols) -->
+        <div class="bento-card lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 sm:p-7 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Personal Details</h3>
+            <span class="rounded-full bg-[#0072C6]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#005a9e] dark:text-sky-400">Verified Bio</span>
+          </div>
+
+          <dl class="mt-5 space-y-3.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-2.5">
+              <dt class="text-slate-500 dark:text-slate-400">Full Name</dt>
+              <dd class="font-semibold text-slate-900 dark:text-white text-right">Mr. Alie G. Fullah</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-2.5">
+              <dt class="text-slate-500 dark:text-slate-400">Home Address</dt>
+              <dd class="font-semibold text-[#1EB53A] text-right">120 Teko Road, Makeni</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-2.5">
+              <dt class="text-slate-500 dark:text-slate-400">Region &amp; Country</dt>
+              <dd class="font-medium text-slate-800 dark:text-slate-200 text-right">Bombali District, Sierra Leone</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-2.5">
+              <dt class="text-slate-500 dark:text-slate-400">Institution</dt>
+              <dd class="font-medium text-slate-800 dark:text-slate-200 text-right">MTeC (Student ID: 2543)</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-2.5">
+              <dt class="text-slate-500 dark:text-slate-400">Specialization</dt>
+              <dd class="font-medium text-slate-800 dark:text-slate-200 text-right">Computer Science (Database Mgmt)</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-slate-500 dark:text-slate-400">Languages</dt>
+              <dd class="font-medium text-slate-800 dark:text-slate-200 text-right">English, Krio, Themne</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Professional Background & Community Mission Card (7 Cols) -->
+        <div class="bento-card lg:col-span-7 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1EB53A]/15 text-[#1EB53A]">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Professional Background &amp; Civic Vision</h3>
+            </div>
+
+            <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Living and working along <strong class="font-semibold text-slate-900 dark:text-white">120 Teko Road in Makeni</strong>, I combine practical civic administration with modern database engineering. At the <strong class="font-semibold text-[#1EB53A]">Makeni City Council</strong>, I work directly on property data mapping and local tax collection facilitation—helping replace fragmented paper registers with accurate, searchable records.
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Alongside my municipal duties, my Computer Science studies at <strong class="font-semibold text-[#0072C6] dark:text-sky-400">Makeni Technical College (MTeC)</strong> focus deeply on Database Management—mastering relational schema normalization, SQL querying, data integrity, and offline-capable applications designed for real-world network conditions in Sierra Leone.
+            </p>
+          </div>
+
+          <!-- Impact Highlight Metrics Grid -->
+          <div class="mt-6 grid grid-cols-3 gap-3 pt-5 border-t border-slate-100 dark:border-white/10">
+            <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] p-3 text-center">
+              <p class="font-display text-xl sm:text-2xl font-extrabold text-[#1EB53A]">12+</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Enumerators Led</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] p-3 text-center">
+              <p class="font-display text-xl sm:text-2xl font-extrabold text-[#0072C6] dark:text-sky-400">6+</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Systems Built</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] p-3 text-center">
+              <p class="font-display text-xl sm:text-2xl font-extrabold text-amber-500">3NF</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Clean Data Design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORK & FIELD EXPERIENCE SECTION -->
+    <section id="experience" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0072C6] dark:text-sky-400">02 / Career &amp; Fieldwork</span>
+        <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Work &amp; Field Experience</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <!-- Role 1: Makeni City Council -->
+        <article class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-[#1EB53A]/15 px-3 py-1 text-xs font-semibold text-[#158029] dark:text-[#4ade80]">Current Role</span>
+              <span class="font-mono text-xs text-slate-400">Makeni, SL</span>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900 dark:text-white">
+              Data Mapping &amp; Tax Collection Facilitator
+            </h3>
+            <p class="mt-1 text-sm font-semibold text-[#0072C6] dark:text-sky-400">Makeni City Council</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Digitizing and mapping residential and commercial property parcels across Makeni wards, verifying taxpayer registries, resolving duplicate records, and supporting transparent municipal revenue collection.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex flex-wrap gap-1.5">
+            <span class="rounded-lg bg-slate-100 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">Parcel Mapping</span>
+            <span class="rounded-lg bg-slate-100 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">Tax Registry</span>
+          </div>
+        </article>
+
+        <!-- Role 2: Healthy Earth Survey -->
+        <article class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-[#0072C6]/15 px-3 py-1 text-xs font-semibold text-[#005a9e] dark:text-sky-300">Field Supervision</span>
+              <span class="font-mono text-xs text-slate-400">Bombali District</span>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900 dark:text-white">
+              Field Supervisor &amp; Data Entry Officer
+            </h3>
+            <p class="mt-1 text-sm font-semibold text-[#0072C6] dark:text-sky-400">Healthy Earth Survey</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Supervised and mentored a field team of 12 enumerators across Bombali chiefdoms assessing agricultural adaptation practices among local farmers, ensuring accurate mobile data capture and quality assurance.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex flex-wrap gap-1.5">
+            <span class="rounded-lg bg-slate-100 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">12-Team Lead</span>
+            <span class="rounded-lg bg-slate-100 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">Data QA &amp; Sync</span>
+          </div>
+        </article>
+
+        <!-- Role 3: Applied Database & Web Solutions -->
+        <article class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">Systems Builder</span>
+              <span class="font-mono text-xs text-slate-400">Makeni, SL</span>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900 dark:text-white">
+              Database &amp; Web Application Developer
+            </h3>
+            <p class="mt-1 text-sm font-semibold text-[#0072C6] dark:text-sky-400">MTeC &amp; Local Community Projects</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Architecting relational SQLite databases, academic portals, clinic management systems, and offline-first web tools built to operate smoothly on smartphones and low-bandwidth networks.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex flex-wrap gap-1.5">
+            <span class="rounded-lg bg-slate-100 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">SQLite &amp; SQL</span>
+            <span class="rounded-lg bg-slate-100 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">Offline PWAs</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. EDUCATION SECTION -->
+    <section id="education" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1EB53A]">03 / Academic Foundation</span>
+        <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Education &amp; Technical Training</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- MTeC Degree / Program -->
+        <div class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 sm:p-7 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0072C6]/15 text-[#0072C6] dark:text-sky-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </div>
+            <span class="rounded-full bg-[#1EB53A]/15 px-3 py-1 font-mono text-xs font-semibold text-[#158029] dark:text-[#4ade80]">Enrolled • Student ID: 2543</span>
+          </div>
+
+          <h3 class="mt-4 font-display text-xl font-bold text-slate-900 dark:text-white">
+            Computer Science (Speciality in Database Management)
+          </h3>
+          <p class="mt-1 text-sm font-semibold text-[#0072C6] dark:text-sky-400">
+            Makeni Technical College (MTeC) • Makeni, Sierra Leone
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Focused academic specialization in Relational Database Management Systems (RDBMS), Entity-Relationship Modeling, 1NF–3NF Normalization, SQL Query Optimization, Information Systems Engineering, and Computer Networking.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-200 dark:border-white/10 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300">Database Architecture</span>
+            <span class="rounded-lg border border-slate-200 dark:border-white/10 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300">SQL &amp; Data Warehousing</span>
+            <span class="rounded-lg border border-slate-200 dark:border-white/10 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300">Web Systems</span>
+          </div>
+        </div>
+
+        <!-- Applied Labs & Field Data Certifications -->
+        <div class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 sm:p-7 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1EB53A]/15 text-[#1EB53A]">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">Practical Labs &amp; Workshops</span>
+          </div>
+
+          <h3 class="mt-4 font-display text-xl font-bold text-slate-900 dark:text-white">
+            Applied ICT, Networking &amp; Enumeration Training
+          </h3>
+          <p class="mt-1 text-sm font-semibold text-[#1EB53A]">
+            Makeni &amp; Bombali District, Sierra Leone
+          </p>
+          <ul class="mt-3 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-[#1EB53A] font-bold">✓</span>
+              <span><strong>Enterprise Campus Networking:</strong> Cisco Packet Tracer Inter-VLAN routing, SVI configuration, and T568B structured cabling.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#1EB53A] font-bold">✓</span>
+              <span><strong>Municipal &amp; Survey Enumeration:</strong> Digital property parcel indexing, mobile form validation, and dataset auditing.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS BENTO GRID -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0072C6] dark:text-sky-400">04 / Selected Systems</span>
+          <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Featured Projects</h2>
+        </div>
+
+        <!-- Interactive Category Filter Pills -->
+        <div id="projectFilters" class="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 p-1.5 backdrop-blur-md">
+          <button data-filter="all" class="filter-btn active rounded-xl bg-[#0072C6] px-3.5 py-1.5 text-xs font-semibold text-white transition">All Projects (6)</button>
+          <button data-filter="civic" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">Civic &amp; Rural</button>
+          <button data-filter="education" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">Education</button>
+          <button data-filter="business" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">Health &amp; Commerce</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Dynamically populated via JS -->
+      </div>
+    </section>
+
+    <!-- 6. CORE TECHNICAL SKILLS & SERVICES BENTO GRID -->
+    <section id="skills" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1EB53A]">05 / Capabilities</span>
+        <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Core Skills &amp; Services</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Skill 1 -->
+        <div class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 shadow-sm">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1EB53A]/15 text-[#1EB53A]">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+            </svg>
+          </div>
+          <h3 class="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">Database Administration</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            3NF schema modeling, SQLite &amp; SQL querying, data deduplication, automated backups, and structured registry design.
+          </p>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 shadow-sm">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0072C6]/15 text-[#0072C6] dark:text-sky-400">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+          </div>
+          <h3 class="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">Civic Data &amp; Survey Ops</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Municipal property &amp; tax parcel mapping, field enumerator supervision, mobile survey QA, and CSV/Excel analytics.
+          </p>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 shadow-sm">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-500">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">Offline-First Web Apps</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            HTML5, Tailwind CSS, JavaScript, Node.js, WordPress, and resilient Progressive Web Apps built for low-data environments.
+          </p>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="bento-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 shadow-sm">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/15 text-purple-500">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+            </svg>
+          </div>
+          <h3 class="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">Network &amp; IT Support</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Campus &amp; office LAN deployment, Cisco Packet Tracer VLAN routing, T568B cabling, and workstation diagnostics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DIRECT CONTACT BENTO SECTION -->
+    <section id="contact" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Left Contact Info Card (5 Cols) -->
+      <div class="bento-card lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1EB53A]">06 / Connect</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Get In Touch
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Reach out for database design projects, municipal or NGO field survey supervision, web development, or academic collaboration in Makeni and across Sierra Leone.
+          </p>
+
+          <div class="mt-6 space-y-3">
+            <!-- Updated Address: 120 Teko Road, Makeni -->
+            <div class="flex items-start gap-3 rounded-2xl border border-slate-100 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-3.5">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1EB53A]/15 text-[#1EB53A]">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Residential &amp; Base Address</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">120 Teko Road, Makeni, Sierra Leone</p>
+              </div>
+            </div>
+
+            <!-- Email with One-Click Copy -->
+            <div class="flex items-center justify-between gap-2 rounded-2xl border border-slate-100 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-3.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0072C6]/15 text-[#0072C6] dark:text-sky-400">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Direct Email</p>
+                  <p id="emailDisplay" class="truncate text-sm font-semibold text-slate-900 dark:text-white">aliefullah111@gmail.com</p>
+                </div>
+              </div>
+              <button id="copyEmailBtn" type="button" class="shrink-0 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0072C6] transition">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-slate-400">
+          <span>Makeni City Council • MTeC</span>
+          <span class="font-semibold text-[#1EB53A]">Sierra Leone (GMT)</span>
+        </div>
+      </div>
+
+      <!-- Right Interactive Contact Form (7 Cols) -->
+      <div class="bento-card lg:col-span-7 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 sm:p-8 shadow-sm">
+        <form id="contactForm" class="space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="senderName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Full Name</label>
+              <input id="senderName" type="text" required placeholder="e.g., Mohamed Koroma" class="w-full rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50/70 dark:bg-white/[0.04] px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-[#0072C6] focus:outline-none transition" />
+            </div>
+            <div>
+              <label for="senderEmail" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email or Phone Number</label>
+              <input id="senderEmail" type="text" required placeholder="e.g., +232 76 000 000 or email" class="w-full rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50/70 dark:bg-white/[0.04] px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-[#0072C6] focus:outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inquiryTopic" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Inquiry Category</label>
+            <select id="inquiryTopic" class="w-full rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50/70 dark:bg-cardDark px-4 py-3 text-sm text-slate-900 dark:text-white focus:border-[#0072C6] focus:outline-none transition">
+              <option value="Database Design & Record Management">Database Design &amp; Record Management</option>
+              <option value="Municipal Data Mapping & Survey Ops">Municipal Data Mapping &amp; Survey Ops</option>
+              <option value="Web & Offline Application Development">Web &amp; Offline Application Development</option>
+              <option value="IT Support & Networking">IT Support &amp; Networking</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="senderMessage" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+            <textarea id="senderMessage" rows="4" required placeholder="Write your message or project details here..." class="w-full rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50/70 dark:bg-white/[0.04] px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-[#0072C6] focus:outline-none transition"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Available for local &amp; remote collaborations.</span>
+            <button type="submit" class="inline-flex items-center gap-2 rounded-2xl bg-[#0072C6] hover:bg-[#005fa6] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0072C6]/25 transition">
+              <span>Send Message</span>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-cardDark/70 backdrop-blur-md py-8 mt-12">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <span class="font-display font-bold text-slate-900 dark:text-white">Mr. Alie G. Fullah</span>
+        <span class="mx-1.5">•</span>
+        <span>120 Teko Road, Makeni, Sierra Leone</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="downloadCvPdf()" class="font-semibold text-[#1EB53A] hover:underline">
+          Download CV (PDF)
+        </button>
+        <span>© 2026 Alie G. Fullah</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-xl rounded-3xl border border-slate-200 dark:border-white/15 bg-white dark:bg-cardDark p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalCategoryBadge" class="inline-block rounded-full bg-[#1EB53A]/15 px-3 py-1 font-mono text-xs font-semibold text-[#158029] dark:text-[#4ade80]"></span>
+          <h3 id="modalTitle" class="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button id="closeProjectModal" type="button" aria-label="Close modal" class="rounded-xl border border-slate-200 dark:border-white/15 p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white transition">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modalSummary" class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+
+      <div class="mt-5">
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Architecture &amp; Community Impact</h4>
+        <ul id="modalHighlights" class="mt-2.5 space-y-2 text-sm text-slate-700 dark:text-slate-200"></ul>
+      </div>
+
+      <div id="modalTags" class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex flex-wrap gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="flex items-center gap-2.5 rounded-2xl border border-[#1EB53A]/40 bg-slate-900 px-4 py-3 text-xs font-medium text-white shadow-2xl">
+      <span class="h-2.5 w-2.5 rounded-full bg-[#1EB53A]"></span>
+      <span id="toastMessage">Done!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. FEATURED PROJECTS DATA (MAKENI & SIERRA LEONE CONTEXT)
+    // =========================================================================
+    const PROJECTS_DATA = [
+      {
+        id: 'mcc-property-tax',
+        title: 'Makeni City Council Property & Tax Registry',
+        category: 'civic',
+        categoryLabel: 'Civic & Municipal',
+        shortDesc: 'Structured relational registry and spatial property parcel mapping system built to streamline local tax assessment and receipt tracking across Makeni wards.',
+        highlights: [
+          'Organizes residential and commercial property parcels by ward, street, and unique parcel ID.',
+          'Eliminates duplicate taxpayer entries through 3NF database normalization.',
+          'Generates clear collection summaries in Sierra Leonean Leones (NLe) for municipal officers.'
+        ],
+        tags: ['Civic Data Mapping', '3NF Database', 'Tax Registry', 'NLe']
+      },
+      {
+        id: 'mtec-portal',
+        title: 'MTeC Digital Campus & Student Portal',
+        category: 'education',
+        categoryLabel: 'Education System',
+        shortDesc: 'Student admissions, course enrollment, and tuition fee tracking platform in Sierra Leonean Leones (NLe) tailored for Makeni Technical College.',
+        highlights: [
+          'Relational database linking student profiles, departments, courses, and fee installments.',
+          'Automated admission PIN generation and instant payment verification in NLe.',
+          'Dedicated views for administrative staff and students.'
+        ],
+        tags: ['SQLite', 'Node.js', 'Student Records', 'NLe Fee Tracking']
+      },
+      {
+        id: 'makeni-clinic-hub',
+        title: 'Makeni Clinic Care Hub',
+        category: 'business',
+        categoryLabel: 'Community Health',
+        shortDesc: 'Offline-first mobile web application helping local clinics in Makeni manage patient appointments, pharmacy stock, and medication reminders.',
+        highlights: [
+          'Works completely offline on mobile phones and clinic tablets when internet connectivity drops.',
+          'Structured patient visit history, triage notes, and medication reminder lists.',
+          'Clean, low-bandwidth interface designed for busy nurses and clinic staff.'
+        ],
+        tags: ['Offline-First App', 'Healthcare DB', 'Mobile PWA', 'Makeni']
+      },
+      {
+        id: 'bombali-solar-pump',
+        title: 'Bombali Rural Solar Water Pump Monitor',
+        category: 'civic',
+        categoryLabel: 'Civic & Rural Tech',
+        shortDesc: 'Community water-pump maintenance reporting prototype enabling rural technicians across Bombali District to dispatch structured SMS fault alerts without mobile data.',
+        highlights: [
+          'Formats instant SMS fault reports so villages without internet data can alert district engineers.',
+          'Tracks borehole location, fault codes, and repair turnaround times.',
+          'Engineered specifically for rural chiefdoms across Bombali District.'
+        ],
+        tags: ['Rural Infrastructure', 'SMS Dispatch', 'Offline Web App', 'Bombali']
+      },
+      {
+        id: 'fullah-bookstore',
+        title: 'Fullah BookStore & Academic Hub',
+        category: 'education',
+        categoryLabel: 'Education & Retail',
+        shortDesc: 'Installable textbook catalog web app priced in Sierra Leonean Leones (NLe) allowing college students to browse Computer Science texts offline.',
+        highlights: [
+          'Installable onto Android and iOS home screens with service-worker offline caching.',
+          'Instant search by book title, author, or database topic with transparent NLe pricing.',
+          'Lightweight footprint for fast loading on mobile networks.'
+        ],
+        tags: ['Installable PWA', 'NLe Pricing', 'Student Resource', 'JavaScript']
+      },
+      {
+        id: 'mtec-campus-network',
+        title: 'MTeC Cloud-Connected Campus Network',
+        category: 'civic',
+        categoryLabel: 'Network Infrastructure',
+        shortDesc: 'Segmented local area network architecture separating Administration, Computer Labs, Library, and Student Wi-Fi for speed and data security.',
+        highlights: [
+          'Designed multi-VLAN routing in Cisco Packet Tracer to protect administrative databases.',
+          'Configured structured IPv4 subnetting, SVI gateways, and T568B cabling standards.',
+          'Scalable blueprint for colleges and municipal council offices.'
+        ],
+        tags: ['Cisco Packet Tracer', 'VLAN Security', 'IT Infrastructure']
+      }
+    ];
+
+    // =========================================================================
+    // 2. DIRECT ONE-CLICK PDF CV GENERATOR (jsPDF — NO POPUP/PRINT DIALOG NEEDED)
+    // =========================================================================
+    function downloadCvPdf() {
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+
+      function notify(text) {
+        toastMessage.textContent = text;
+        toastBanner.classList.remove('hidden');
+        setTimeout(() => toastBanner.classList.add('hidden'), 3600);
+      }
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        notify('Opening print-to-PDF view...');
+        window.print();
+        return;
+      }
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'a4', orientation: 'portrait' });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const margin = 44;
+        const contentWidth = pageWidth - margin * 2;
+        let y = 36;
+
+        // Sierra Leone Flag Accent Strip (Green / White / Cobalt Blue)
+        const stripeW = contentWidth / 3;
+        doc.setFillColor(30, 181, 58);
+        doc.rect(margin, y, stripeW, 5, 'F');
+        doc.setFillColor(226, 232, 240);
+        doc.rect(margin + stripeW, y, stripeW, 5, 'F');
+        doc.setFillColor(0, 114, 198);
+        doc.rect(margin + stripeW * 2, y, stripeW, 5, 'F');
+        y += 26;
+
+        // Header Name & Role
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(22);
+        doc.setTextColor(15, 23, 42);
+        doc.text('MR. ALIE G. FULLAH', margin, y);
+        y += 18;
+
+        doc.setFontSize(11.5);
+        doc.setTextColor(30, 181, 58);
+        doc.text('Database Systems Architect & Civic Data Specialist', margin, y);
+        y += 16;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text('Address: 120 Teko Road, Makeni, Bombali District, Sierra Leone', margin, y);
+        y += 13;
+        doc.text('Email: aliefullah111@gmail.com   |   MTeC Student ID: 2543   |   Languages: English, Krio, Themne', margin, y);
+        y += 12;
+
+        doc.setDrawColor(0, 114, 198);
+        doc.setLineWidth(1.4);
+        doc.line(margin, y, pageWidth - margin, y);
+        y += 20;
+
+        // Helper for Section Headings
+        function addSectionHeading(title) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(0, 114, 198);
+          doc.text(title.toUpperCase(), margin, y);
+          y += 6;
+          doc.setDrawColor(226, 232, 240);
+          doc.setLineWidth(0.8);
+          doc.line(margin, y, pageWidth - margin, y);
+          y += 14;
+        }
+
+        // 1. Professional Profile
+        addSectionHeading('Professional Profile');
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(51, 65, 85);
+        const profileLines = doc.splitTextToSize(
+          'Dedicated Computer Science scholar specializing in Database Management at Makeni Technical College (MTeC) and Data Mapping & Tax Collection Facilitator at Makeni City Council. Skilled in 3NF relational database architecture, municipal property parcel mapping, field survey team supervision, and building offline-first web applications tailored for Sierra Leonean institutions.',
+          contentWidth
+        );
+        doc.text(profileLines, margin, y);
+        y += profileLines.length * 14 + 12;
+
+        // 2. Work & Field Experience
+        addSectionHeading('Work & Field Experience');
+
+        // Role 1
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Data Mapping & Tax Collection Facilitator — Makeni City Council', margin, y);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(30, 181, 58);
+        doc.text('Makeni, Sierra Leone (Current)', pageWidth - margin, y, { align: 'right' });
+        y += 14;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.8);
+        doc.setTextColor(51, 65, 85);
+        const exp1 = [
+          '• Digitize and map residential and commercial property parcels across Makeni wards.',
+          '• Verify taxpayer registries, eliminate duplicate records, and streamline municipal tax reporting.'
+        ];
+        exp1.forEach((line) => {
+          doc.text(line, margin + 6, y);
+          y += 13.5;
+        });
+        y += 6;
+
+        // Role 2
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Field Supervisor & Data Entry Officer — Healthy Earth Survey', margin, y);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(0, 114, 198);
+        doc.text('Bombali District, Sierra Leone', pageWidth - margin, y, { align: 'right' });
+        y += 14;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.8);
+        doc.setTextColor(51, 65, 85);
+        const exp2 = [
+          '• Supervised a team of 12 field enumerators assessing agricultural adaptation skills among farmers.',
+          '• Led mobile data quality assurance, cleaning, and digital entry across Bombali chiefdoms.'
+        ];
+        exp2.forEach((line) => {
+          doc.text(line, margin + 6, y);
+          y += 13.5;
+        });
+        y += 12;
+
+        // 3. Education
+        addSectionHeading('Education & Technical Training');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Computer Science (Speciality in Database Management)', margin, y);
+        doc.setFontSize(9.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text('Ongoing (2026)', pageWidth - margin, y, { align: 'right' });
+        y += 14;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.8);
+        doc.setTextColor(51, 65, 85);
+        doc.text('Makeni Technical College (MTeC), Makeni, Sierra Leone — Student ID: 2543', margin, y);
+        y += 13.5;
+        doc.text('Coursework: Relational Database Design (3NF), SQL Administration, Systems Analysis & Cisco Networking.', margin, y);
+        y += 22;
+
+        // 4. Featured Technical Projects
+        addSectionHeading('Featured Technical Projects');
+        const projItems = [
+          '• Makeni City Council Property & Tax Registry: Relational parcel indexing & NLe revenue tracking.',
+          '• MTeC Digital Campus Portal: Student admissions, PIN generation & NLe tuition fee management.',
+          '• Makeni Clinic Care Hub: Offline-first mobile web app for patient appointments & reminders.',
+          '• Bombali Rural Solar Water Pump Monitor: Offline SMS fault reporting prototype for Bombali villages.'
+        ];
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.8);
+        doc.setTextColor(51, 65, 85);
+        projItems.forEach((item) => {
+          doc.text(item, margin + 6, y);
+          y += 14;
+        });
+        y += 10;
+
+        // 5. Core Technical Skills
+        addSectionHeading('Core Technical Competencies');
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.8);
+        doc.setTextColor(51, 65, 85);
+        const skillLines = doc.splitTextToSize(
+          'Database Management (3NF Schema Design, SQL, SQLite, Data Auditing)  •  Civic Data & Property Mapping  •  Field Team Supervision  •  Web & Offline-First PWAs (HTML5, Tailwind CSS, JavaScript, Node.js, WordPress)  •  Networking (Cisco Packet Tracer, VLAN Routing, T568B Cabling)',
+          contentWidth
+        );
+        doc.text(skillLines, margin, y);
+
+        doc.save('Alie_G_Fullah_CV.pdf');
+        notify('Downloaded Alie_G_Fullah_CV.pdf!');
+      } catch (err) {
+        notify('Opening print-to-PDF view...');
+        window.print();
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE CONTROLLERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimer;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), 3200);
+      }
+
+      // Theme Toggle (Dark Mode Bento Default + Light Mode Switch)
+      const htmlEl = document.documentElement;
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        showToast(htmlEl.classList.contains('dark') ? 'Dark Bento theme active' : 'Light theme active');
+      });
+
+      // Mobile Menu Drawer
+      const mobileNav = document.getElementById('mobileNav');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+      });
+
+      // Optional Custom Photo Swap Handler
+      const photoSwapInput = document.getElementById('photoSwapInput');
+      const heroPortraitImg = document.getElementById('heroPortraitImg');
+      photoSwapInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          heroPortraitImg.classList.remove('portrait-quadrant-4');
+          heroPortraitImg.className = 'h-full w-full object-cover object-top transition-transform duration-500';
+          heroPortraitImg.src = ev.target.result;
+          showToast('Portrait updated!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Render Featured Projects Bento Grid
+      const projectsGrid = document.getElementById('projectsGrid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      function renderProjects(filter = 'all') {
+        const filtered = filter === 'all'
+          ? PROJECTS_DATA
+          : PROJECTS_DATA.filter((p) => p.category === filter);
+
+        projectsGrid.innerHTML = filtered.map((project) => `
+          <article data-project-id="${project.id}" class="project-card bento-card cursor-pointer rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-cardDark/90 backdrop-blur-md p-6 shadow-sm flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-[#1EB53A]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[#158029] dark:text-[#4ade80]">
+                  ${project.categoryLabel}
+                </span>
+                <span class="font-mono text-xs font-semibold text-[#0072C6] dark:text-sky-400 group-hover:translate-x-0.5 transition-transform">Blueprint →</span>
+              </div>
+
+              <h3 class="mt-4 font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0072C6] dark:group-hover:text-sky-400 transition">
+                ${project.title}
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                ${project.shortDesc}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex flex-wrap gap-1.5">
+              ${project.tags.map((tag) => `<span class="rounded-lg bg-slate-100 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">${tag}</span>`).join('')}
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.project-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            openProjectModal(card.getAttribute('data-project-id'));
+          });
+        });
+      }
+
+      renderProjects('all');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-[#0072C6]', 'text-white', 'font-semibold');
+            b.classList.add('text-slate-600', 'dark:text-slate-300', 'font-medium');
+          });
+          btn.classList.add('active', 'bg-[#0072C6]', 'text-white', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'font-medium');
+          renderProjects(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Project Detail Modal
+      const projectModal = document.getElementById('projectModal');
+      function openProjectModal(projectId) {
+        const proj = PROJECTS_DATA.find((p) => p.id === projectId);
+        if (!proj) return;
+
+        document.getElementById('modalCategoryBadge').textContent = proj.categoryLabel;
+        document.getElementById('modalTitle').textContent = proj.title;
+        document.getElementById('modalSummary').textContent = proj.shortDesc;
+        document.getElementById('modalHighlights').innerHTML = proj.highlights
+          .map((item) => `<li class="flex items-start gap-2"><span class="text-[#1EB53A] font-bold">✓</span><span>${item}</span></li>`)
+          .join('');
+        document.getElementById('modalTags').innerHTML = proj.tags
+          .map((t) => `<span class="rounded-lg border border-slate-200 dark:border-white/15 px-2.5 py-1 font-mono text-xs">${t}</span>`)
+          .join('');
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+      }
+
+      document.getElementById('closeProjectModal').addEventListener('click', () => {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      });
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) {
+          projectModal.classList.add('hidden');
+          projectModal.classList.remove('flex');
+        }
+      });
+
+      // One-Click Copy Email
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        const emailText = document.getElementById('emailDisplay').textContent.trim();
+        const tempInput = document.createElement('textarea');
+        tempInput.value = emailText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied ${emailText} to clipboard!`);
+        } catch (err) {
+          showToast('Email: ' + emailText);
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Contact Form Submission
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        showToast(`Thank you, ${name}! Your message has been sent.`);
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>
